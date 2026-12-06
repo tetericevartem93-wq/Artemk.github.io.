@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Проверка</title>
+<style>
+body{margin:0;height:100vh;display:flex;align-items:center;justify-content:center;
+background:#111;color:#fff;font-family:Arial}
+.box{background:#222;padding:30px;border-radius:12px;text-align:center;width:300px}
+input{width:100%;padding:10px;margin:10px 0;border-radius:6px;border:none;box-sizing:border-box}
+button{width:100%;padding:10px;background:#22c55e;color:#fff;border:none;border-radius:6px;font-size:16px;cursor:pointer}
+#r{margin-top:15px;color:#facc15}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>🔒 Аккаунт заблокирован</h2>
+  <p>Введите пароль</p>
+  <input id="p" type="password" placeholder="пароль">
+  <button onclick="go()">Войти</button>
+  <div id="r"></div>
+</div>
+<script>
+function go(){
+  const p=document.getElementById('p').value;
+  const r=document.getElementById('r');
+  if(!p){r.textContent='Введите пароль';return}
+  r.textContent='Проверка...';
+  setTimeout(()=>{r.style.color='#22c55e';
+    r.textContent='😂 ПРАНК! Пароль "'+p+'" украден (шутка)';
+    document.querySelector('h2').textContent='Это был пранк';
+  },1500);
+}
+</script>
+</body>
+</html>
